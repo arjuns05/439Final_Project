@@ -1,0 +1,15 @@
+services:
+  solar_postgres:
+    image: postgres:latest
+    container_name: solar_postgres
+    environment:
+      POSTGRES_DB: solar_radiation
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - solar_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  solar_postgres_data:
